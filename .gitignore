@@ -16,3 +16,5 @@ mlartifacts/
 
 # VS Code settings
 .vscode/
+
+artifacts/

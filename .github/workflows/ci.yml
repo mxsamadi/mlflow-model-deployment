@@ -1,4 +1,4 @@
-name: ML Model CI
+name: ML Model CI/CD
 
 # Automatically trigger the workflow when code changes.
 on: [push, pull_request]
@@ -23,7 +23,7 @@ jobs:
 
       # Install the dependencies required for testing.
       - name: Install dependencies
-        run: pip install pandas numpy scikit-learn pytest
+        run: pip install pandas numpy scikit-learn pytest joblib
 
       # Generate the synthetic insurance dataset.
       - name: Generate data
@@ -32,3 +32,14 @@ jobs:
       # Execute our automated model test.
       - name: Run tests
         run: python -m pytest tests/ -v
+
+      # Train and save the model after tests pass.
+      - name: Build model
+        run: python build_model.py
+
+      # Store the trained model as a downloadable artifact.
+      - name: Upload model artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: quote-conversion-model
+          path: artifacts/model.joblib
