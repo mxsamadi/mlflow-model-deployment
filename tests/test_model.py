@@ -27,7 +27,7 @@ def test_model_prediction():
     probabilities = pipeline.predict_proba(X.head())[:, 1]
 
     # Verify that the model returns five predictions.
-    assert len(probabilities) == 5
+    assert len(probabilities) == 10
 
     # Verify that all probabilities are between 0 and 1.
     assert ((probabilities >= 0) & (probabilities <= 1)).all()
