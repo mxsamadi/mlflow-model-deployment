@@ -2,7 +2,7 @@ import requests
 
 # Define the endpoint of our deployed MLflow model.
 # Port 5001 is our inference server, not the tracking server.
-url = "http://127.0.0.1:5001/invocations"
+url = "http://127.0.0.1:5002/invocations"
 
 # Prepare customer information in JSON format.
 # dataframe_records is an input format supported by MLflow.
