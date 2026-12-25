@@ -1,0 +1,18 @@
+# Virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# MLflow local database and artifacts
+mlflow.db
+mlruns/
+mlartifacts/
+
+# Environment variables and secrets
+.env
+
+# VS Code settings
+.vscode/

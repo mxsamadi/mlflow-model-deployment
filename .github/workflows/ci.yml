@@ -1,0 +1,34 @@
+name: ML Model CI
+
+# Automatically trigger the workflow when code changes.
+on: [push, pull_request]
+
+jobs:
+  test:
+
+    # Use a GitHub-hosted Linux virtual machine.
+    runs-on: ubuntu-latest
+
+    steps:
+
+      # Download our repository onto the virtual machine.
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # Install Python.
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+
+      # Install the dependencies required for testing.
+      - name: Install dependencies
+        run: pip install pandas numpy scikit-learn pytest
+
+      # Generate the synthetic insurance dataset.
+      - name: Generate data
+        run: python generate_data.py
+
+      # Execute our automated model test.
+      - name: Run tests
+        run: python -m pytest tests/ -v
