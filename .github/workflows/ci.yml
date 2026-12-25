@@ -39,7 +39,7 @@ jobs:
 
       # Store the trained model as a downloadable artifact.
       - name: Upload model artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: quote-conversion-model
           path: artifacts/model.joblib
